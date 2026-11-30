@@ -528,6 +528,70 @@ def read_pypirc() -> Tuple[str, str]:
     return user, pwd
 
 
+def _validate_package_directory(
+        current_root: Path,
+        package_root: Path,
+        excluded_names: set[str],
+        excluded_relative_paths: set[Path],
+) -> bool:
+    """Validate one directory and report whether it contains active package content.
+
+    :param current_root: Directory currently being inspected.
+    :param package_root: Root directory of the package being validated.
+    :param excluded_names: Exact directory names to prune at any depth.
+    :param excluded_relative_paths: Package-relative subtree paths to prune.
+    :return: ``True`` when the directory is an active package, ``False`` when it holds only excluded subtrees.
+    :raises Exception: If a non-excluded active or empty directory has no ``__init__.py`` file.
+    """
+    has_init: bool = False
+    has_other_files: bool = False
+    has_excluded_subdir: bool = False
+    retained_subdirs: list[Path] = list()
+
+    # Separate files, excluded subtrees, and non-excluded subdirectories.
+    entry: Path
+    for entry in sorted(current_root.iterdir()):
+        if entry.is_dir():
+            relative_directory: Path = entry.relative_to(package_root)
+            if entry.name in excluded_names or relative_directory in excluded_relative_paths:
+                has_excluded_subdir = True
+            else:
+                retained_subdirs.append(entry)
+        else:
+            if entry.name == '__init__.py':
+                has_init = True
+            else:
+                has_other_files = True
+
+    # Validate non-excluded subdirectories first so stale cache-only shells are detected.
+    has_active_subdir: bool = False
+    subdir: Path
+    for subdir in retained_subdirs:
+        subdir_is_active: bool = _validate_package_directory(
+            current_root=subdir,
+            package_root=package_root,
+            excluded_names=excluded_names,
+            excluded_relative_paths=excluded_relative_paths,
+        )
+        if subdir_is_active:
+            has_active_subdir = True
+        else:
+            pass
+
+    is_cache_only_shell: bool = (
+        (not has_init)
+        and (not has_other_files)
+        and (not has_active_subdir)
+        and (has_excluded_subdir or len(retained_subdirs) > 0)
+    )
+    if has_init:
+        return True
+    elif is_cache_only_shell:
+        return False
+    else:
+        raise Exception(f"Missing __init__.py in {current_root}")
+
+
 def check_all_folders_contain_init_py(
         directory: str,
         exceptions: tuple[str, ...] = ('__pycache__',),
@@ -556,25 +620,12 @@ def check_all_folders_contain_init_py(
         else:
             excluded_relative_paths.add(exception_path)
 
-    for root, directories, files in os.walk(package_root):
-        current_root: Path = Path(root)
-        relative_root: Path = current_root.relative_to(package_root)
-        retained_directories: list[str] = list()
-
-        # Pruning here prevents excluded resource descendants from being visited.
-        for directory_name in directories:
-            relative_directory: Path = relative_root / directory_name
-            if directory_name in excluded_names or relative_directory in excluded_relative_paths:
-                pass
-            else:
-                retained_directories.append(directory_name)
-        directories[:] = retained_directories
-
-        # Every directory that remains in the traversal must be importable.
-        if '__init__.py' not in files:
-            raise Exception(f"Missing __init__.py in {root}")
-        else:
-            pass
+    _validate_package_directory(
+        current_root=package_root,
+        package_root=package_root,
+        excluded_names=excluded_names,
+        excluded_relative_paths=excluded_relative_paths,
+    )
     return True
 
 

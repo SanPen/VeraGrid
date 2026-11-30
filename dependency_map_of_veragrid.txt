@@ -76,7 +76,7 @@ veragrid                                                  VeraGrid is a Power Sy
 │   │   ├── numpy>=1.26.0                                 Fundamental package for array computing in Python
 │   │   └── python-dateutil>=2.8.2                        Extensions to the standard Python datetime module
 │   │       └── six>=1.5                                  Python 2 and 3 compatibility utilities
-│   ├── pulp>=3.3.0                                       PuLP is an LP modeler written in python. PuLP can generate MPS or LP files and call GLPK, COIN CLP/CBC, CPLEX, and GUROBI to solve linear problems.
+│   ├── pulp>=3.3.0,<4.0.0                                PuLP is an LP modeler written in python. PuLP can generate MPS or LP files and call GLPK, COIN CLP/CBC, CPLEX, and GUROBI to solve linear problems.
 │   ├── pvlib>=0.11                                       A set of functions and classes for simulating the performance of photovoltaic energy systems.
 │   │   ├── h5py                                          Read and write HDF5 files from Python
 │   │   │   └── numpy>=1.21.2                             Fundamental package for array computing in Python

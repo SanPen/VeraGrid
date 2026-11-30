@@ -10,11 +10,17 @@ import os
 from pathlib import Path
 import shutil
 import struct
+import sys
 from typing import BinaryIO
 
 import pytest
 
 from VeraGridEngine.enumerations import IeeeCigreDllPlatform, NativeCompilerFramework
+from VeraGridEngine.IO.native_runtime import (
+    ExternalNativeWorkerProcessOwner,
+    NativeWorkerLimits,
+    StagedNativeLibrary,
+)
 from VeraGridEngine.IO.manufacturer_native.worker_artifact import (
     ManufacturerNativeWorkerArtifact,
     ManufacturerNativeWorkerPreparation,
@@ -329,3 +335,59 @@ def test_worker_artifact_rebuilds_legacy_manifest_schema(tmp_path: Path) -> None
             expected_platform=initial.artifact.platform,
             expected_cache_key=initial.artifact.cache_key,
         )
+
+
+def test_posix_worker_request_drains_buffered_response_after_exit(tmp_path: Path) -> None:
+    """Drain a complete response from the POSIX pipe even if the worker already exited.
+
+    :param tmp_path: Private directory for the short-lived test worker script.
+    :return: None.
+    """
+    if os.name == "nt":
+        pytest.skip("POSIX pipe draining test runs only on POSIX hosts")
+    else:
+        pass
+    script_path: Path = tmp_path / "fast_exit_worker.py"
+    script_path.write_text(
+        "\n".join(
+            (
+                f"#!{sys.executable}",
+                "import os",
+                "import struct",
+                "import sys",
+                "request_fd: int = int(sys.argv[1])",
+                "response_fd: int = int(sys.argv[2])",
+                "os.read(request_fd, 32)",
+                "frame: bytes = struct.pack('<Q', 24) + (b'\\xaa' * 24)",
+                "os.write(response_fd, frame)",
+                "os.close(response_fd)",
+                "os._exit(0)",
+                "",
+            )
+        ),
+        encoding="utf-8",
+    )
+    script_path.chmod(0o755)
+    expected_response: bytes = struct.pack("<Q", 24) + (b"\xaa" * 24)
+    limits: NativeWorkerLimits = NativeWorkerLimits(response_timeout_seconds=2.0)
+    iteration: int
+    for iteration in range(20):
+        stage_root: Path = tmp_path / f"veragrid_native_stage_{iteration}"
+        stage_root.mkdir()
+        staged_file: Path = stage_root / "dummy.so"
+        staged_file.write_bytes(b"")
+        staging: StagedNativeLibrary = StagedNativeLibrary(
+            root=stage_root,
+            parent=tmp_path,
+            library_path=staged_file,
+        )
+        process: ExternalNativeWorkerProcessOwner = ExternalNativeWorkerProcessOwner(
+            staging=staging,
+            limits=limits,
+        )
+        process.start(script_path)
+        try:
+            response: bytes = process.request(b"\x01" * 32)
+        finally:
+            process.close()
+        assert response == expected_response

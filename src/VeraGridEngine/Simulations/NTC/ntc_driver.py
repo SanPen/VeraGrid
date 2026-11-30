@@ -170,7 +170,7 @@ def get_ntc_operating_point_as_opf_results(grid: MultiCircuit,
     gen_weight: Vec = np.zeros(nc.generator_data.nelm)
     load_weight: Vec = np.zeros(n_load)
     if transfer_method == AvailableTransferMode.InstalledPower:
-        gen_weight = nc.generator_data.installed_p * nc.generator_data.active
+        gen_weight = nc.generator_data.pmax * nc.generator_data.active * nc.generator_data.dispatchable
     elif transfer_method == AvailableTransferMode.Generation:
         gen_weight = gen_injection
     elif transfer_method == AvailableTransferMode.Load:
@@ -198,6 +198,128 @@ def get_ntc_operating_point_as_opf_results(grid: MultiCircuit,
     opf_results.hvdc_Pf[:] = hvdc_flow
     opf_results.vsc_Pf[:] = vsc_flow
     return opf_results
+
+
+def apply_ntc_operating_point_to_circuit(grid: MultiCircuit,
+                                         ntc_results: OptimalNetTransferCapacityResults,
+                                         t_idx: int | None = None,
+                                         transfer_method: AvailableTransferMode = AvailableTransferMode.InstalledPower) -> None:
+    """
+    Apply the solved NTC operating point directly to physical circuit devices.
+
+    Updates the physical objects (generators, HVDC links, phase shifters) in the
+    MultiCircuit so that direct AC power flow verification and saving preserve
+    non-participating generators outside Area 1 and Area 2.
+
+    :param grid: MultiCircuit instance to update in place
+    :param ntc_results: Solved OptimalNetTransferCapacityResults
+    :param t_idx: Optional time-series step index; None updates snapshot values
+    :param transfer_method: Transfer allocation mode used to split multi-generator bus deltas
+    :return: None
+    """
+    if ntc_results is None:
+        return
+    else:
+        pass
+
+    # 1. Update generators in participating areas
+    bus_change = ntc_results.dSbus
+    if bus_change is not None:
+        bus_change_mw: Vec = np.real(np.asarray(bus_change, dtype=complex)).ravel()
+        buses = list(grid.buses)
+        bus_idx_map: dict = dict()
+        for i, bus in enumerate(buses):
+            bus_idx_map[bus] = i
+
+        generators = list(grid.get_generators())
+        gens_by_bus: dict[int, list] = dict()
+        for g in generators:
+            if g.active and g.bus in bus_idx_map:
+                b_idx: int = bus_idx_map[g.bus]
+                gen_list = gens_by_bus.get(b_idx, None)
+                if gen_list is None:
+                    gens_by_bus[b_idx] = [g]
+                else:
+                    gen_list.append(g)
+            else:
+                pass
+
+        for b_idx, gens in gens_by_bus.items():
+            if b_idx < len(bus_change_mw):
+                delta_bus: float = float(bus_change_mw[b_idx])
+                if abs(delta_bus) > 1e-6:
+                    if len(gens) == 1:
+                        g = gens[0]
+                        if t_idx is None:
+                            g.P += delta_bus
+                        elif g.P_prof is not None and len(g.P_prof) > t_idx:
+                            g.P_prof[t_idx] += delta_bus
+                        else:
+                            g.P += delta_bus
+                    else:
+                        if transfer_method == AvailableTransferMode.InstalledPower:
+                            weights: Vec = np.array([max(0.0, float(g.Pmax)) for g in gens], dtype=float)
+                        else:
+                            weights = np.array([max(0.0, float(g.P)) for g in gens], dtype=float)
+
+                        tot_w: float = float(weights.sum())
+                        if tot_w > 0.0:
+                            shares: Vec = weights / tot_w
+                        else:
+                            shares = np.ones(len(gens), dtype=float) / len(gens)
+
+                        for g, share in zip(gens, shares):
+                            delta_g: float = delta_bus * float(share)
+                            if t_idx is None:
+                                g.P += delta_g
+                            elif g.P_prof is not None and len(g.P_prof) > t_idx:
+                                g.P_prof[t_idx] += delta_g
+                            else:
+                                g.P += delta_g
+                else:
+                    pass
+            else:
+                pass
+    else:
+        pass
+
+    # 2. Update HVDC set-points
+    hvdc_flows = ntc_results.hvdc_Pf
+    if hvdc_flows is not None:
+        hvdc_flows_arr: Vec = np.asarray(hvdc_flows, dtype=float).ravel()
+        hvdc_list = list(grid.get_hvdc())
+        for i, hvdc in enumerate(hvdc_list):
+            if i < len(hvdc_flows_arr):
+                val: float = float(hvdc_flows_arr[i])
+                if t_idx is None:
+                    hvdc.Pset = val
+                elif hvdc.Pset_prof is not None and len(hvdc.Pset_prof) > t_idx:
+                    hvdc.Pset_prof[t_idx] = val
+                else:
+                    hvdc.Pset = val
+            else:
+                pass
+    else:
+        pass
+
+    # 3. Update Phase Shifter tap angles (in radians)
+    phase_shifts = ntc_results.phase_shift
+    if phase_shifts is not None:
+        phase_shifts_arr: Vec = np.asarray(phase_shifts, dtype=float).ravel()
+        branches = list(grid.get_branches())
+        for i, branch in enumerate(branches):
+            if i < len(phase_shifts_arr) and isinstance(branch, ControllableBranchParent):
+                val_ps: float = float(phase_shifts_arr[i])
+                if t_idx is None:
+                    branch.tap_phase = val_ps
+                elif branch.tap_phase_prof is not None and len(branch.tap_phase_prof) > t_idx:
+                    branch.tap_phase_prof[t_idx] = val_ps
+                else:
+                    branch.tap_phase = val_ps
+            else:
+                pass
+    else:
+        pass
 
 
 class OptimalNetTransferCapacityDriver(DriverTemplate):
@@ -266,6 +388,7 @@ class OptimalNetTransferCapacityDriver(DriverTemplate):
             alpha_threshold=self.options.branch_exchange_sensitivity,
             monitor_only_sensitive_branches=self.options.use_branch_exchange_sensitivity,
             ntc_load_rule=self.options.branch_rating_contribution,
+            include_hvdc_exchange_sensitivity=self.options.include_hvdc_exchange_sensitivity,
             logger=self.logger,
             progress_text=self.report_text,
             progress_func=self.report_progress,
@@ -361,3 +484,21 @@ class OptimalNetTransferCapacityDriver(DriverTemplate):
         self.opf()
 
         self.toc()
+
+    def apply_operating_point(self, t_idx: int | None = None) -> None:
+        """
+        Apply solved NTC operating point directly to physical circuit devices.
+
+        Allocates nodal power deltas proportionally to multi-generator substations,
+        leaves non-participating generators outside Area 1 and Area 2 untouched,
+        and updates HVDC and phase shifter setpoints.
+
+        :param t_idx: Optional time-series step index; None updates snapshot values
+        :return: None
+        """
+        apply_ntc_operating_point_to_circuit(
+            grid=self.grid,
+            ntc_results=self.results,
+            t_idx=t_idx,
+            transfer_method=self.options.transfer_method
+        )

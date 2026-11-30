@@ -138,31 +138,37 @@ Again, you may need to use `pip3` if you are under Linux or MacOS.
 
 ## Features
 
-VeraGrid is packed with features:
+Every capability below links to its guide. VeraGrid brings network modelling, analysis, optimization, and dynamics together in one open-source application, with the same engine available from the GUI and Python.
 
-- Large collection of devices to model electricity grids
-- AC/DC multi-grid power flow
-- 3-phase unbalanced power flow and short circuit
-- AC/DC multi-grid linear optimal power flow
-- AC linear analysis (PTDF & LODF)
-- AC linear net transfer capacity calculation
-- AC+HVDC optimal net transfer capacity calculation
-- AC/DC Stochastic power flow
-- AC Short circuit
-- AC Continuation power flow
-- Contingency analysis (Power flow and LODF variants)
-- Sigma analysis (one-shot stability analysis)
-- RMS simulation in positive sequence.
-- EMT simulation in unbalanced ABC formulation.
-- Investments analysis.
-- Bus-branch schematic.
-- Substation-line map diagram.
-- Time series and snapshot for most simulations.
-- Overhead tower designer.
-- Inputs analysis.
-- Model bug report and repair.
-- Import many formats (PSSe .raw/rawx, epc, dgs, matpower, pypsa, json, cim, cgmes).
-- Export in many formats (veragrid .xlsx/.veragrid/.json, matpower, cgmes, psse .raw/.rawx).
+- [💽 Installation](https://veragrid.readthedocs.io/en/latest/md_source/installation.html) — Get the full application or install only the engine; use the same Python package for desktop studies and automation.
+- [📊 User interface](https://veragrid.readthedocs.io/en/latest/md_source/user_interface.html) — Build and inspect grids visually with schematic and map diagrams, editable tables, plots, and results views.
+- [📑 VeraGrid scripting guide](https://veragrid.readthedocs.io/en/latest/md_source/veragrid_scripting_guide.html) — Automate grid editing, run studies, and read results through the Python API or embedded GUI console.
+- [🔎 Grid analysis](https://veragrid.readthedocs.io/en/latest/md_source/grid_analysis.html) — Turn model checks into a structured analysis with severity, scores, and actionable fixes.
+- [🌁 Structure of VeraGrid](https://veragrid.readthedocs.io/en/latest/md_source/structure.html) — Work with a consistent object model that connects grid data, compiled arrays, simulation drivers, and results.
+- [📐 Grid Modelling](https://veragrid.readthedocs.io/en/latest/md_source/modelling.html) — Represent transmission and distribution networks with a broad library of electrical devices, catalogues, and profiles.
+- [🪲 Model debugging](https://veragrid.readthedocs.io/en/latest/md_source/model_debugging.html) — Find malformed inputs and model problems, then inspect and apply supported repairs.
+- [💾 File loading and saving](https://veragrid.readthedocs.io/en/latest/md_source/file_operations.html) — Bring models in and out using common industry formats, including PSS/E, MATPOWER, PyPSA, DGS, CIM, and CGMES.
+- [🌵 Topology](https://veragrid.readthedocs.io/en/latest/md_source/topology.html) — Process switches and connectivity to move between detailed node-breaker and simplified bus-branch representations.
+- [🎳 Clustering](https://veragrid.readthedocs.io/en/latest/md_source/clustering.html) — Reduce long time series to representative operating points for faster studies.
+- [👾 Grid Reduction](https://veragrid.readthedocs.io/en/latest/md_source/grid_reduction.html) — Create smaller equivalent networks for focused studies while preserving key behaviour.
+- [🕸️ Procedural Grid Expansion](https://veragrid.readthedocs.io/en/latest/md_source/procedural_grid.html) — Explore candidate grid expansions systematically using configurable methods and equipment catalogues.
+- [🔥 Power flow](https://veragrid.readthedocs.io/en/latest/md_source/power_flow.html) — Solve AC, DC, and unbalanced three-phase operating points, including networks with HVDC and converter devices.
+- [📏 Linear analysis](https://veragrid.readthedocs.io/en/latest/md_source/linear_analysis.html) — Calculate PTDF/LODF sensitivities for rapid transfer and outage screening.
+- [🏁 Optimal power flow](https://veragrid.readthedocs.io/en/latest/md_source/optimal_power_flow.html) — Optimize dispatch subject to network and operating constraints using linear and nonlinear formulations.
+- [⚡ Short-Circuit](https://veragrid.readthedocs.io/en/latest/md_source/short_circuit.html) — Evaluate faults using phase-domain or sequence-component methods.
+- [🎲 Stochastic power flow](https://veragrid.readthedocs.io/en/latest/md_source/stochastic_power_flow.html) — Quantify how uncertain inputs affect network states and operating limits.
+- [➿ Continuation power flow](https://veragrid.readthedocs.io/en/latest/md_source/continuation_power_flow.html) — Trace voltage stability toward a loading limit instead of checking only one operating point.
+- [🌘 Sigma analysis](https://veragrid.readthedocs.io/en/latest/md_source/sigma_analysis.html) — Estimate voltage-collapse proximity with a fast, one-shot stability indicator.
+- [☀️ Solar power wizard](https://veragrid.readthedocs.io/en/latest/md_source/solar_wizard.html) — Generate photovoltaic plants and realistic profiles through a guided workflow.
+- [💥 Contingency analysis](https://veragrid.readthedocs.io/en/latest/md_source/contingency_analysis.html) — Screen outages with linear factors or validate them with full power-flow calculations.
+- [🏦 Investment optimization](https://veragrid.readthedocs.io/en/latest/md_source/investment_optimization.html) — Compare candidate network investments against cost, performance, and operating objectives.
+- [🎢 Cascading](https://veragrid.readthedocs.io/en/latest/md_source/cascading.html) — Simulate how overload-driven branch outages can propagate through a network.
+- [🚢 Net transfer capacity optimization](https://veragrid.readthedocs.io/en/latest/md_source/net_transfer_capacity.html) — Calculate transfer capability between areas while accounting for network constraints.
+- [🏭 Nodal hosting capacity](https://veragrid.readthedocs.io/en/latest/md_source/nodal_hosting_capacity.html) — Estimate how much additional generation or demand selected buses can accommodate.
+- [🚧 Reliability](https://veragrid.readthedocs.io/en/latest/md_source/reliability.html) — Evaluate adequacy and expected service using reliability inputs and reported metrics.
+- [🌀 State estimation](https://veragrid.readthedocs.io/en/latest/md_source/state_estimation.html) — Reconcile measurements and pseudo-measurements into an estimated network operating state.
+- [🧲 Dynamic simulations](https://veragrid.readthedocs.io/en/latest/md_source/dynamic_simulations.html) — Study electromechanical RMS, electromagnetic EMT, and small-signal behaviour with a shared dynamic model workflow.
+- [🔌 Functional Mock-up Units (FMUs)](https://veragrid.readthedocs.io/en/latest/md_source/fmu.html) — Export and reuse dynamic models through FMI co-simulation and model-exchange workflows.
 
 All of these are industry tested algorithms, some of which surpass most commercially available software.
 The aim is to be a drop-in replacement for the expensive and less usable commercial
@@ -199,7 +205,7 @@ We have included extra materials to work with. These are included in the standal
 - [The tests](https://github.com/SanPen/VeraGrid/tree/master/src/tests) may serve as a valuable source of examples.
 
 
-## Matpower grids
+## Power flow benchmark
 
 Matpower's excellent formulations and consistency has allowed this and other 
 projects to develop, relying on its sound math. That is why VeraGrid reads Matpower 

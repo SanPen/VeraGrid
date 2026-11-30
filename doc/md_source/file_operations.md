@@ -58,6 +58,29 @@ These are specially relevant for CGMES and raw/rawx formats.
 
 ## API
 
+### Preserving remedial action conditions
+
+`MultiCircuit.copy()` copies the complete circuit asset graph, including remedial
+action groups and actions. Copied conditions and actions reference the equipment,
+contingency groups and predecessor groups in the copied circuit. Diagram locations
+are also rebound to the copied equipment; edits to the copy remain independent
+from the source. Multiverse checkouts use the same copy operation.
+
+`RemedialActionGroup` accepts `monitored_device`, `property_type`, `conn_group` and
+`remedial_action_dependency` in its constructor. The monitored equipment is assigned
+before its limit is validated. Incompatible device/limit combinations raise the
+same validation errors as assigning those properties explicitly.
+
+During native JSON or legacy DataFrame loading, `RemedialActionGroup` can receive
+a limit through `set_snapshot_value()` before its equipment reference resolves.
+The class keeps that limit pending and validates it when the monitored equipment
+is assigned; the generic reader does not need special handling for this class.
+An unresolved limit remains visible and cannot be evaluated as an unconditional
+group. Explicit assignments through `property_type` still validate immediately.
+Group rows and DataFrame columns do not need to be arranged in dependency order.
+These rules preserve serialized conditions; they do not reconstruct metadata
+that was already missing from an input file.
+
 ### Loading a grid
 
 ```python

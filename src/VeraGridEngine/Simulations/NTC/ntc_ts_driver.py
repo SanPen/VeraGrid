@@ -8,7 +8,12 @@ from typing import Union, List
 
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Events.contingency_group import ContingencyGroup
-from VeraGridEngine.Simulations.NTC.ntc_opf import run_linear_ntc_opf, NtcVars
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.Simulations.LinearFactors.linear_analysis import (
+    LinearAnalysis,
+    LinearMultiContingencies,
+)
+from VeraGridEngine.Simulations.NTC.ntc_opf import run_linear_ntc_opf, NtcVars, has_pmode3_control
 from VeraGridEngine.Simulations.NTC.ntc_driver import (
     OptimalNetTransferCapacityOptions,
     collect_contingency_group_device_names,
@@ -22,6 +27,37 @@ from VeraGridEngine.Simulations.driver_template import TimeSeriesDriverTemplate
 from VeraGridEngine.Simulations.Clustering.clustering_results import ClusteringResults
 from VeraGridEngine.basic_structures import Logger, IntVec
 from VeraGridEngine.enumerations import SimulationTypes, AvailableTransferMode
+
+
+def compute_topology_signature(branches: List,
+                               switches: List,
+                               trafos2w: List,
+                               hvdc_lines: List,
+                               vsc_devices: List,
+                               time_step: int) -> int:
+    """
+    Compute a hashable topology and converter-control signature at a given time step.
+
+    Used by the time-series NTC driver to reuse precomputed PTDF/LODF and multi-contingency
+    matrices across consecutive steps whose network topology and droop settings are identical.
+
+    :param branches: List of circuit branches
+    :param switches: List of circuit switches
+    :param trafos2w: List of 2-winding transformers
+    :param hvdc_lines: List of HVDC lines
+    :param vsc_devices: List of VSC converters
+    :param time_step: Time-series index to evaluate
+    :return: Integer hash representing the topology state
+    """
+    b_states = tuple(b.get_active_at(time_step) for b in branches)
+    s_states = tuple(s.get_closed_at(time_step) for s in switches)
+    t_taps = tuple(round(float(t.get_tap_module_at(time_step)), 4) for t in trafos2w)
+    h_states = tuple((h.get_active_at(time_step), h.control_mode,
+                      round(float(h.get_angle_droop_at(time_step)), 4)) for h in hvdc_lines)
+    v_states = tuple((v.get_active_at(time_step), v.get_control1_at(time_step),
+                      v.get_control2_at(time_step), round(float(v.get_control1_val_at(time_step)), 4))
+                     for v in vsc_devices)
+    return hash((b_states, s_states, t_taps, h_states, v_states))
 
 
 class NtcOperatingPoints:
@@ -152,7 +188,62 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         contingency_groups_used: List[ContingencyGroup] = select_ntc_contingency_groups(
             self.grid, self.options.opf_options.contingency_groups_used)
 
+        # Topological caching structures
+        bus_dict = {bus: i for i, bus in enumerate(self.grid.buses)}
+        areas_dict = {elm: i for i, elm in enumerate(self.grid.areas)}
+        cached_topo_hash: int | None = None
+        cached_ls: LinearAnalysis | None = None
+        cached_mctg: LinearMultiContingencies | None = None
+
+        branches: List = list(self.grid.get_branches())
+        switches: List = list(self.grid.get_switches())
+        trafos2w: List = list(self.grid.get_transformers2w())
+        hvdc_lines: List = list(self.grid.get_hvdc())
+        vsc_devices: List = list(self.grid.get_vsc())
+
         for t_idx, t in enumerate(self.time_indices):
+
+            topo_hash: int = compute_topology_signature(
+                branches=branches,
+                switches=switches,
+                trafos2w=trafos2w,
+                hvdc_lines=hvdc_lines,
+                vsc_devices=vsc_devices,
+                time_step=int(t),
+            )
+            if topo_hash != cached_topo_hash:
+                # Topology changed (or initial step): compile circuit and compute PTDF & LODF
+                nc_init = compile_numerical_circuit_at(
+                    circuit=self.grid,
+                    t_idx=t,
+                    bus_dict=bus_dict,
+                    areas_dict=areas_dict,
+                    logger=self.logger
+                )
+                cached_ls = LinearAnalysis(
+                    nc=nc_init,
+                    distributed_slack=False,
+                    correct_values=True,
+                    converters_as_setpoint=True,
+                    logger=self.logger
+                )
+                if self.options.consider_contingencies and len(contingency_groups_used) > 0:
+                    has_pmode3 = has_pmode3_control(nc_init)
+                    cached_mctg = LinearMultiContingencies(
+                        grid=self.grid,
+                        contingency_groups_used=contingency_groups_used
+                    )
+                    cached_mctg.compute(
+                        lin=cached_ls,
+                        ptdf_threshold=self.options.lin_options.lodf_threshold,
+                        lodf_threshold=self.options.lin_options.lodf_threshold,
+                        with_corrective_converter_df=self.options.corrective_contingencies and not has_pmode3,
+                        translate_dc_line_outages=not (self.options.corrective_contingencies and has_pmode3),
+                        nc=nc_init
+                    )
+                else:
+                    cached_mctg = None
+                cached_topo_hash = topo_hash
 
             opf_vars, model = run_linear_ntc_opf(
                 grid=self.grid,
@@ -172,12 +263,17 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
                 monitor_only_sensitive_branches=self.options.use_branch_exchange_sensitivity,
                 monitor_only_ntc_load_rule_branches=self.options.monitor_only_ntc_load_rule_branches,
                 ntc_load_rule=self.options.branch_rating_contribution,
+                include_hvdc_exchange_sensitivity=self.options.include_hvdc_exchange_sensitivity,
                 logger=self.logger,
                 progress_text=None,
                 progress_func=None,
                 verbose=self.options.opf_options.verbose,
                 robust=self.options.opf_options.robust,
-                mip_framework=self.options.opf_options.mip_framework
+                mip_framework=self.options.opf_options.mip_framework,
+                linear_analysis=cached_ls,
+                multi_contingencies=cached_mctg,
+                bus_dict=bus_dict,
+                areas_dict=areas_dict
             )
 
             if t_idx == 0:

@@ -375,34 +375,54 @@ class Transformer2W(ControllableBranchParent):
             self.conn_t = connections[1]
             return True
 
-    def set_legacy_control_mode(self, control_mode: str) -> bool:
+    def set_legacy_control_mode(self, control_mode: str, t_idx: int | None = None) -> bool:
         """Apply a retired combined tap-control field from a persisted file.
 
         :param control_mode: Historical combined transformer control mode.
+        :param t_idx: Profile index, or None for the snapshot.
         :return: True when the value maps to current control properties.
         """
+        # The old mode could control phase and module simultaneously.
+        phase_mode: TapPhaseControl = TapPhaseControl.fixed
+        module_mode: TapModuleControl = TapModuleControl.fixed
+        recognized: bool = False
         if 'Pf' in control_mode:
-            self.tap_phase_control_mode = TapPhaseControl.Pf
-            return True
+            phase_mode = TapPhaseControl.Pf
+            recognized = True
         elif 'Pt' in control_mode:
-            self.tap_phase_control_mode = TapPhaseControl.Pt
-            return True
-        elif 'V' in control_mode:
-            self.tap_module_control_mode = TapModuleControl.Vm
-            self.regulation_bus = self.bus_to
-            return True
-        elif 'Qf' in control_mode:
-            self.tap_module_control_mode = TapModuleControl.Qf
-            return True
-        elif 'Qt' in control_mode:
-            self.tap_module_control_mode = TapModuleControl.Qt
-            return True
-        elif 'fixed' in control_mode:
-            self.tap_module_control_mode = TapModuleControl.fixed
-            self.tap_phase_control_mode = TapPhaseControl.fixed
-            return True
+            phase_mode = TapPhaseControl.Pt
+            recognized = True
         else:
-            return False
+            pass
+        if 'V' in control_mode:
+            module_mode = TapModuleControl.Vm
+            recognized = True
+        elif 'Qf' in control_mode:
+            module_mode = TapModuleControl.Qf
+            recognized = True
+        elif 'Qt' in control_mode:
+            module_mode = TapModuleControl.Qt
+            recognized = True
+        elif 'fixed' in control_mode.lower():
+            recognized = True
+        else:
+            pass
+
+        # Assign both controls so changing legacy modes cannot retain an old mode.
+        if recognized:
+            if t_idx is None:
+                self.tap_phase_control_mode = phase_mode
+                self.tap_module_control_mode = module_mode
+                if module_mode == TapModuleControl.Vm:
+                    self.regulation_bus = self.bus_to
+                else:
+                    pass
+            else:
+                self.tap_phase_control_mode_prof[t_idx] = phase_mode
+                self.tap_module_control_mode_prof[t_idx] = module_mode
+        else:
+            pass
+        return recognized
 
     @property
     def vector_group_number(self) -> int:

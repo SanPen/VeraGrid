@@ -6261,7 +6261,7 @@
                <string>Optimization</string>
               </property>
               <layout class="QGridLayout" name="gridLayout_15">
-               <item row="7" column="0">
+               <item row="8" column="0">
                 <widget class="QCheckBox" name="ntcSelectBasedOnAcerCriteriaCheckBox">
                  <property name="font">
                   <font>
@@ -6318,7 +6318,7 @@
                  </property>
                 </widget>
                </item>
-               <item row="11" column="0" colspan="2">
+               <item row="12" column="0" colspan="2">
                 <widget class="QCheckBox" name="consider_ntc_contingencies_checkBox">
                  <property name="font">
                   <font>
@@ -6329,7 +6329,28 @@
                   <string>If checked, the NTC optimization will use the system declared contingencies</string>
                  </property>
                  <property name="text">
-                  <string>Consider constingencies</string>
+                  <string>Consider contingencies</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="13" column="0" colspan="2">
+                <widget class="QCheckBox" name="corrective_ntc_contingencies_checkBox">
+                 <property name="font">
+                  <font>
+                   <pointsize>10</pointsize>
+                  </font>
+                 </property>
+                 <property name="toolTip">
+                  <string>Allow corrective post-contingency re-dispatch of VSC/HVDC converters in N-1. Unchecked enforces preventive N-1 security (validated default).</string>
+                 </property>
+                 <property name="text">
+                  <string>Corrective contingencies (post-contingency HVDC/VSC redispatch)</string>
+                 </property>
+                 <property name="checked">
+                  <bool>false</bool>
                  </property>
                 </widget>
                </item>
@@ -6351,7 +6372,25 @@
                  </property>
                 </widget>
                </item>
-               <item row="8" column="0">
+               <item row="7" column="0" colspan="2">
+                <widget class="QCheckBox" name="include_hvdc_exchange_sensitivity_checkBox">
+                 <property name="font">
+                  <font>
+                   <pointsize>10</pointsize>
+                  </font>
+                 </property>
+                 <property name="toolTip">
+                  <string>Include HVDC/VSC converter flows in the exchange sensitivity (α) calculation (union with AC-only α). Unchecked uses converters as fixed setpoints (validated default).</string>
+                 </property>
+                 <property name="text">
+                  <string>Include HVDC/VSC in exchange sensitivity (α)</string>
+                 </property>
+                 <property name="checked">
+                  <bool>false</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="9" column="0">
                 <widget class="QSpinBox" name="ntcLoadRuleSpinBox">
                  <property name="font">
                   <font>
@@ -6369,14 +6408,14 @@
                  </property>
                 </widget>
                </item>
-               <item row="9" column="0">
+               <item row="10" column="0">
                 <widget class="QLabel" name="label_26">
                  <property name="text">
                   <string/>
                  </property>
                 </widget>
                </item>
-               <item row="13" column="1">
+               <item row="15" column="1">
                 <spacer name="verticalSpacer_23">
                  <property name="orientation">
                   <enum>Qt::Orientation::Vertical</enum>
@@ -6449,7 +6488,7 @@
                  </property>
                 </widget>
                </item>
-               <item row="10" column="0" colspan="2">
+               <item row="11" column="0" colspan="2">
                 <widget class="QLabel" name="label_105">
                  <property name="palette">
                   <palette>
@@ -6534,7 +6573,7 @@
                  </property>
                 </widget>
                </item>
-               <item row="12" column="0" colspan="2">
+               <item row="14" column="0" colspan="2">
                 <widget class="QCheckBox" name="strict_ntc_formulation_checkBox">
                  <property name="font">
                   <font>
@@ -6546,6 +6585,9 @@
                  </property>
                  <property name="text">
                   <string>Strict formulation</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
                  </property>
                 </widget>
                </item>

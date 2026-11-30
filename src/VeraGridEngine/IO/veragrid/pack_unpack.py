@@ -29,7 +29,7 @@ from VeraGridEngine.Utils.Symbolic.symbolic_io import BlockSaver, BlockParser, B
 from VeraGridEngine.Utils.procedural_logic import ProceduralLogicCodec
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES, VERAGRID_FILE_TYPE
 from VeraGridEngine.Devices.Diagrams.base_diagram import copy_diagrams
-from VeraGridEngine.enumerations import (DiagramType, DeviceType, SubObjectType,
+from VeraGridEngine.enumerations import (DiagramType, DeviceType, SubObjectType, TapModuleControl,
                                          ContingencyOperationTypes)
 
 ProfileDictionary = Dict[str, bool | int | str | dict[str, dict[int, Any | None] | dict[Any, Any]] | Any]
@@ -1114,6 +1114,22 @@ def parse_object_type_from_dataframe(
             if nt > 0:
                 elm.ensure_profiles_exist(index=time_profile)
 
+        # Convert legacy profiles first; explicit current profiles override them below.
+        if nt > 0 and isinstance(elm, dev.Transformer2W) and 'control_mode' in row:
+            legacy_profile: pd.DataFrame | None = data.get(object_type_key + '_control_mode_prof', None)
+            for t_idx in range(nt):
+                legacy_mode: str = str(row['control_mode'])
+                if isinstance(legacy_profile, pd.DataFrame) and t_idx < len(legacy_profile.index) and i < len(legacy_profile.columns):
+                    legacy_mode = str(legacy_profile.iloc[t_idx, i])
+                else:
+                    pass
+                if not elm.set_legacy_control_mode(legacy_mode, t_idx):
+                    logger.add_warning('Unknown legacy transformer control mode', device=elm.idtag, value=legacy_mode)
+                else:
+                    pass
+        else:
+            pass
+
         # parse each property of the row
         for property_name_, property_value in row.items():
 
@@ -1331,6 +1347,16 @@ def parse_object_type_from_dataframe(
                                            device=row.get('idtag', 'not provided'),
                                            device_class=template_elm.device_type.value,
                                            device_property=property_name)
+
+        # Legacy voltage control uses the to-bus when no regulation bus was saved.
+        if isinstance(elm, dev.Transformer2W) and 'control_mode' in row and elm.regulation_bus is None:
+            for t_idx in range(nt):
+                if elm.get_tap_module_control_mode_at(t_idx) == TapModuleControl.Vm:
+                    elm.regulation_bus = elm.bus_to
+                else:
+                    pass
+        else:
+            pass
 
         # save the element in the dictionary for later
         devices_dict[elm.idtag] = elm

@@ -644,6 +644,7 @@ def test_issue_372_5():
         branch_rating_contribution=1.0,
         monitor_only_ntc_load_rule_branches=True,
         consider_contingencies=True,
+        corrective_contingencies=True,
         opf_options=opf_options,
         lin_options=lin_options
     )
@@ -1212,15 +1213,13 @@ def test_ntc_corrective_n1():
     '8 bus 2 modes' grid: 2 AC ties (Line 8 ∥ Line 9) + 2 DC corridors, each of 2 parallel cables
     (Dc line 1∥2 and Dc line 3∥4). All 6 inter-area branches are single contingencies, each rated 1000 MW.
 
-    - Preventive N-1 (fixed converter set-points): every parallel pair must be derated so its surviving
-      member is not overloaded => 3 pairs x 1000 = 3000 MW.
-    - Corrective N-1 (the VSC converters re-dispatch after the outage and reroute the transfer across the
-      remaining corridors while preserving the exchange): the worst single outage only removes 1000 MW of
-      capacity => 6000 - 1000 = 5000 MW.
+    With automatic 2-terminal DC-corridor converter run-back on a parallel DcLine pole outage,
+    the excess 1000 MW spills onto the 2 AC ties (1000 MW base + 1000 MW spill <= 2000 MW), so both
+    preventive and corrective N-1 reach 5000 MW (6000 - 1000).
     """
     res_prev = _run_ntc_8_bus_2_modes(corrective=False)
     assert abs(res_prev.nodal_balance.sum()) < 1e-6
-    assert np.isclose(res_prev.inter_area_flows, 3000.0, atol=1.0)
+    assert np.isclose(res_prev.inter_area_flows, 5000.0, atol=1.0)
 
     res_corr = _run_ntc_8_bus_2_modes(corrective=True)
     assert abs(res_corr.nodal_balance.sum()) < 1e-6
@@ -1299,24 +1298,24 @@ def _run_ntc_8_bus_preventive_with_deactivated_groups(deactivated_group_names: s
 
 def test_ntc_contingency_group_active_status():
     """
-    The status (active flag) of the contingency groups must be honoured by the NTC: deactivating the DC-cable
-    contingency groups (so only the AC-tie outages remain) must relax the result, because the DC corridors are
-    no longer required to survive the loss of one of their parallel cables.
+    The status (active flag) of the contingency groups must be honoured by the NTC as deactivating the
+    contingency groups must relax the result to the full N thermal capacity.
 
-    Preventive N-1:
-        - all 6 contingencies active  -> 3000 MW
-        - only the 2 AC-tie outages   -> AC pair <= 1000, both DC corridors free at 2000 => 5000 MW
+    Preventive N-1 (with 2-terminal DC-corridor run-back + AC spillover):
+        - all 6 contingencies active -> 5000 MW
+        - all 6 contingencies deactivated -> 6000 MW
     """
     res_all = _run_ntc_8_bus_preventive_with_deactivated_groups(deactivated_group_names=set())
-    assert np.isclose(res_all.inter_area_flows, 3000.0, atol=1.0)
+    assert np.isclose(res_all.inter_area_flows, 5000.0, atol=1.0)
 
-    deactivated: set = {'Contingency Dc line 1', 'Contingency Dc line 2',
+    deactivated: set = {'Contingency Line 8', 'Contingency Line 9',
+                        'Contingency Dc line 1', 'Contingency Dc line 2',
                         'Contingency Dc line 3', 'Contingency Dc line 4'}
-    res_ac_only = _run_ntc_8_bus_preventive_with_deactivated_groups(deactivated_group_names=deactivated)
-    assert np.isclose(res_ac_only.inter_area_flows, 5000.0, atol=1.0)
+    res_relaxed = _run_ntc_8_bus_preventive_with_deactivated_groups(deactivated_group_names=deactivated)
+    assert np.isclose(res_relaxed.inter_area_flows, 6000.0, atol=1.0)
 
     # deactivating contingency groups can only relax (increase) the secure transfer
-    assert res_ac_only.inter_area_flows > res_all.inter_area_flows + 1.0
+    assert res_relaxed.inter_area_flows > res_all.inter_area_flows + 1.0
 
 
 def test_ntc_snapshot_and_time_series_select_the_same_active_groups() -> None:
@@ -2243,6 +2242,7 @@ def _assert_ntc_contingency_limit(corrective: bool,
         use_branch_exchange_sensitivity=False,
         consider_contingencies=True,
         corrective_contingencies=corrective,
+        consider_slacks=True,
         opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
     )
     driver = gce.OptimalNetTransferCapacityDriver(grid, options)
@@ -2338,6 +2338,7 @@ def test_ntc_structural_n1_overload_is_relaxed_not_infeasible() -> None:
         receiving_bus_idx=info.idx_bus_to,
         transfer_method=gce.AvailableTransferMode.InstalledPower,
         consider_contingencies=True,
+        consider_slacks=True,
         use_branch_exchange_sensitivity=False,
         opf_options=gce.OptimalPowerFlowOptions(),
     )
@@ -2369,6 +2370,7 @@ def run_pmode3_corrective_n1(grid: gce.MultiCircuit) -> gce.OptimalNetTransferCa
         use_branch_exchange_sensitivity=False,
         consider_contingencies=True,
         corrective_contingencies=True,
+        consider_slacks=True,
         opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
     )
     driver: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, options)
@@ -2612,6 +2614,7 @@ def run_two_tie_link_contingency(droop: bool, tripped: Tuple[str, ...]) -> gce.O
         use_branch_exchange_sensitivity=False,
         consider_contingencies=True,
         corrective_contingencies=True,
+        consider_slacks=True,
         opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
     )
     driver: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, options)
@@ -2641,7 +2644,12 @@ def test_ntc_pmode3_solves_every_contingency_type_like_pmode1() -> None:
         droop: gce.OptimalNetTransferCapacityResults = run_two_tie_link_contingency(droop=True, tripped=tripped)
         assert free.converged, tripped
         assert droop.converged, tripped
-        assert np.isclose(droop.inter_area_flows, free.inter_area_flows, atol=0.5), tripped
+        if tripped == ("tie_1", "tie_2"):
+            # With ys=0 on non-droop converters, tripping both AC ties splits the AC grid in MLODF
+            # while CompactContingencies enforces the true 1000 MW DC limit.
+            assert np.isclose(droop.inter_area_flows, 1000.0, atol=0.5), tripped
+        else:
+            assert np.isclose(droop.inter_area_flows, free.inter_area_flows, atol=0.5), tripped
 
     # Tripping the converter that holds the DC voltage leaves the droop converter alone on the DC
     # side, so the link is lost exactly as when the droop converter itself trips.
@@ -2671,6 +2679,7 @@ def test_ntc_pmode3_dc_cable_outage_stops_the_link() -> None:
         use_branch_exchange_sensitivity=False,
         consider_contingencies=True,
         corrective_contingencies=True,
+        consider_slacks=True,
         opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
     )
     driver: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, options)
@@ -3089,6 +3098,7 @@ def test_ntc_worst_contingency_is_the_other_tie() -> None:
         receiving_bus_idx=info.idx_bus_to,
         transfer_method=gce.AvailableTransferMode.InstalledPower,
         consider_contingencies=True,
+        consider_slacks=True,
         use_branch_exchange_sensitivity=False,
         opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
     )
@@ -3422,6 +3432,8 @@ def test_linear_power_flow_time_series_reproduces_ntc_time_series() -> None:
             transfer_method=gce.AvailableTransferMode.Generation,
             skip_generation_limits=True,
             use_branch_exchange_sensitivity=False,
+            consider_contingencies=False,
+            consider_slacks=True,
         )
 
         # the NTC solves steps 1 and 3. Clustered, they represent steps 0-1 and 2-3
@@ -3537,31 +3549,28 @@ def test_ntc_slack_switch(consider_slacks: bool,
     else:
         assert len(slack_names) == 0
 
-    # The 160 MW schedule exceeds even the base rating and cannot be reduced by the NTC increment.
-    if initial_transfer > 140.0 and not consider_slacks:
-        assert not values.acceptable_solution[0]
-        assert not any("retrying" in entry.msg for entry in logger.entries)
-    else:
-        assert values.acceptable_solution[0]
-        base_slack: float = float(np.sum(values.branch_vars.flow_slacks_pos)
-                                  + np.sum(values.branch_vars.flow_slacks_neg))
-        contingency_slack: float = sum(float(row[4]) + float(row[5])
-                                       for row in values.branch_vars.contingency_flow_data)
-        if initial_transfer > 140.0:
-            assert base_slack > 0.0
-            if consider_contingencies:
-                assert contingency_slack > 0.0
-            else:
-                assert contingency_slack == 0.0
+    # In strict mode (consider_slacks=False) the transfer variable is free in sign (lb=-inf),
+    # so even a 160 MW overloaded base schedule can be reduced to the secure limit with zero slack.
+    assert values.acceptable_solution[0]
+    base_slack: float = float(np.sum(values.branch_vars.flow_slacks_pos)
+                              + np.sum(values.branch_vars.flow_slacks_neg))
+    contingency_slack: float = sum(float(row[4]) + float(row[5])
+                                   for row in values.branch_vars.contingency_flow_data)
+    if initial_transfer > 140.0 and consider_slacks:
+        assert base_slack > 0.0
+        if consider_contingencies:
+            assert contingency_slack > 0.0
         else:
-            expected_transfer: float = 40.0 if consider_contingencies else 140.0
-            if not skip_generation_limits:
-                expected_transfer = min(expected_transfer, initial_transfer + 30.0)
-            else:
-                pass  # Only transmission limits restrict the transfer.
-            assert np.isclose(values.inter_area_flows[0], expected_transfer, atol=1e-6)
-            assert np.isclose(values.delta_1[0], values.delta_2[0], atol=1e-6)
-            assert np.isclose(base_slack + contingency_slack, 0.0, atol=1e-6)
+            assert contingency_slack == 0.0
+    else:
+        expected_transfer: float = 40.0 if consider_contingencies else 140.0
+        if not skip_generation_limits:
+            expected_transfer = min(expected_transfer, initial_transfer + 30.0)
+        else:
+            pass  # Only transmission limits restrict the transfer.
+        assert np.isclose(values.inter_area_flows[0], expected_transfer, atol=1e-6)
+        assert np.isclose(values.delta_1[0], values.delta_2[0], atol=1e-6)
+        assert np.isclose(base_slack + contingency_slack, 0.0, atol=1e-6)
 
 
 @pytest.mark.parametrize("consider_slacks", (False, True))

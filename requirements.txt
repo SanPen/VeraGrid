@@ -38,5 +38,6 @@ packaging>=25.0
 brotli>=1.2.0
 fmpy>=0.3.26
 psycopg[binary]>=3.3
+python-multipart>=0.0.20
 llvmlite
 mcp>=2.2.0,<3
